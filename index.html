@@ -80,18 +80,35 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .read span{color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:baseline;justify-content:space-between}
 footer p{margin:0}
+.intro{position:relative;height:100svh;min-height:480px;background:#000;color:#fff;overflow:hidden;display:grid;place-items:center}
+.intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+.intro::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 50%,rgba(0,0,0,.62),rgba(0,0,0,0)),linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.2) 60%,rgba(0,0,0,.75))}
+.intro .title{position:relative;z-index:1;text-align:center;padding:0 16px}
+.intro h1{font-size:clamp(56px,11vw,168px);font-weight:500;letter-spacing:-.01em;line-height:.95;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+.intro .title p{margin:18px auto 0;max-width:none;font-size:clamp(15px,1.6vw,20px);letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.9);text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.intro .cap{position:absolute;z-index:1;left:max(5vw,16px);bottom:24px;margin:0;font-size:14px;color:rgba(255,255,255,.7)}
+.intro .cue{position:absolute;z-index:1;right:max(5vw,16px);bottom:14px;font-size:28px;text-decoration:none;color:#fff;padding:6px 10px}
+.intro .title>*{animation:rise 1.8s ease-out both}.intro .title p{animation-delay:.7s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.intro .title>*{animation:none}}
 @media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}.hero figure{order:-1}.hero figure img{max-height:60vh;width:100%;aspect-ratio:4/3}.ctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ctl button{grid-column:1/-1}.m3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.media,.m3{grid-template-columns:minmax(0,1fr)}nav b{display:none}#cy .lab{display:none}}
 </style>
 </head>
 <body>
 
+<section class="intro" aria-label="Sameer K S">
+  <video src="media/static_fire.mp4" poster="media/static_fire.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="title"><h1>Sameer K S</h1><p>Propulsion and test hardware</p></div>
+  <p class="cap">Hybrid engine static fire, Team Abhyuday</p>
+  <a class="cue" href="#about" aria-label="Skip to the work">&darr;</a>
+</section>
+
 <nav><div class="wrap"><b>Sameer K S</b>
 <div class="scroll"><a href="#rigs">Test rigs</a><a href="#propulsion">Propulsion</a><a href="#making">Manufacturing</a><a href="#drives">Drivetrains</a><a href="#robots">Robotics</a><a href="#contact">Contact</a></div></div></nav>
 
-<header class="band"><div class="wrap hero">
+<header id="about" class="band"><div class="wrap hero">
   <div>
-    <h1>Sameer K S</h1>
     <p class="lede">Propulsion and test hardware: pressure systems, static-fire stands, data acquisition, and the parts that hold them together, designed, built and fired.</p>
     <p class="meta">Team Abhyuday, IIT Madras student rocketry, since 2024 · Mechanical Engineering Intern, LAT Aerospace<br>
     Final-year B.Tech, Naval Architecture and Ocean Engineering, IIT Madras, 2027<br>
@@ -142,7 +159,6 @@ footer p{margin:0}
 <section id="propulsion" class="band"><div class="wrap">
   <h2>Propulsion and fluid systems</h2>
   <p class="sub">Team Abhyuday, IIT Madras<span class="tag">Team</span> · four roles since March 2024</p>
-  <figure style="--ar:16/9;margin-bottom:28px"><video src="media/static_fire.mp4" autoplay muted loop playsinline></video><figcaption>Hybrid engine static fire</figcaption></figure>
   <ol class="steps">
     <li>Volunteer<small>220 N hybrid · 2024</small></li>
     <li>Fluid Systems Engineer<small>5.4 kN hybrid · 2024–25</small></li>
@@ -345,7 +361,7 @@ function tick(t){
 }
 $('np').addEventListener('input',params);$('ec').addEventListener('input',params);
 $('play').addEventListener('click',()=>{run=!run;$('play').textContent=run?'Pause':'Play';$('play').setAttribute('aria-pressed',run)});
-if(!run){$('play').textContent='Play';$('play').setAttribute('aria-pressed','false');for(const v of document.querySelectorAll('video')){v.removeAttribute('autoplay');v.controls=true;v.pause()}}
+if(!run){$('play').textContent='Play';$('play').setAttribute('aria-pressed','false');for(const v of document.querySelectorAll('video')){v.removeAttribute('autoplay');v.controls=!v.closest('.intro');v.pause()}}
 params();requestAnimationFrame(tick);
 }
 </script>
