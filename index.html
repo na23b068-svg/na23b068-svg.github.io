@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sameer K S portfolio</title>
+<meta name="claude:search" content="A mechanical design portfolio for actuators and transmissions. It opens on a live, adjustable model of a dual-disc cycloidal reducer, then walks through a valve actuator, legged robots, test hardware and motor work with photos and looping build videos. Clean white and concrete grey layout with one safety-yellow accent, like an architect's monograph.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ecebe6);--mute:light-dark(#5c5c58,#a5a49e);--plane:light-dark(#d8d8d4,#262624);--line:light-dark(#111111,#ecebe6);--disc2:light-dark(#ececea,#30302e);--disc1:light-dark(#ffffff,#1f1f1e);--y:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.plane{background:var(--plane)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--plane)}
+nav .wrap{display:flex;gap:24px;align-items:center;padding-block:14px;padding-inline:max(5vw,16px)}
+nav b{font-weight:600;margin-inline-end:auto;white-space:nowrap}
+.scroll{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}
+.scroll a{flex:none;text-decoration:none;color:var(--mute);padding-block:6px}
+.scroll a:hover,.scroll a:focus-visible{color:var(--ink)}
+h1,h2,h3{font-weight:500;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,4.4vw,52px)}
+h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:10px}
+h3{font-size:20px;line-height:1.25;margin:28px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:46ch;margin-top:16px}
+.sub{color:var(--mute);margin-bottom:28px}
+ul{margin:0 0 12px;padding-inline-start:20px;max-width:68ch}
+li{margin-bottom:6px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
+.who{align-self:start;padding-top:8px}
+.meta{margin-top:28px;color:var(--mute);font-size:15px}
+.meta a{color:var(--ink)}
+.rig{display:grid;gap:14px}
+#cy{width:100%;height:auto;aspect-ratio:1/1;max-height:76vh;margin-inline:auto}
+#cy text{font:500 4.4px "Hanken Grotesk",sans-serif;fill:var(--ink)}
+#cy .ld{stroke:var(--mute);stroke-width:.25;fill:none}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:12px 18px;align-items:end}
+.ctl label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.ctl output{color:var(--ink);font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink);margin:0}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:999px;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.read{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline}
+.read strong{font-size:clamp(30px,3.4vw,42px);font-weight:500;line-height:1}
+.read span{color:var(--mute);font-size:15px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;margin:28px 0;background:var(--plane)}
+.plane .figs{background:var(--bg)}
+.figs div{background:var(--bg);padding:16px 18px}
+.plane .figs div{background:var(--plane)}
+.figs strong{display:block;font-size:clamp(26px,2.8vw,34px);font-weight:500;line-height:1.1}
+.figs span{color:var(--mute);font-size:14px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.media .w{grid-column:1/-1}
+figure{margin:0}
+figure img,figure video{width:100%;aspect-ratio:var(--ar,4/3);object-fit:cover;background:var(--plane)}
+figcaption{font-size:14px;color:var(--mute);padding-top:6px}
+.steps{display:flex;flex-wrap:wrap;gap:6px 0;margin:20px 0;padding:0;list-style:none;max-width:none}
+.steps li{margin:0 0 0 -4px;padding:11px 24px 11px 26px;background:var(--plane);font-size:15px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%)}
+.steps li:first-child{margin-left:0;padding-left:16px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)}
+.steps li:last-child{background:var(--ink);color:var(--bg)}
+.plane .steps li:not(:last-child){background:var(--bg)}
+.eq{font-size:18px;margin:8px 0 16px}
+.tag{display:inline-block;font-size:14px;padding:2px 10px;border-radius:999px;background:var(--plane);color:var(--ink);margin-inline-start:6px;vertical-align:middle}
+.plane .tag{background:var(--bg)}
+.open{border-inline-start:4px solid var(--y);padding:4px 0 4px 14px;margin:20px 0}
+.open p{margin:0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:baseline;justify-content:space-between}
+footer p{margin:0}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}.rig{order:-1}.ctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ctl button{grid-column:1/-1}}
+@media(max-width:520px){.media{grid-template-columns:minmax(0,1fr)}nav b{display:none}#cy .lab{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><b>Sameer K S</b>
+<div class="scroll"><a href="#cycloid">Cycloidal drive</a><a href="#valve">Valve actuator</a><a href="#legged">Legged robots</a><a href="#test">Test hardware</a><a href="#motors">Motors and rigs</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div class="who">
+    <h1>Sameer K S</h1>
+    <p class="lede">Mechanical design for actuators and transmissions, built and tested on real hardware.</p>
+    <p class="meta">Final-year B.Tech, Naval Architecture and Ocean Engineering, IIT Madras, graduating 2027.<br>
+    <a href="#contact">Contact</a> · <a href="https://github.com/na23b068-svg">GitHub</a> · <a href="https://www.linkedin.com/in/sameer-k-s/">LinkedIn</a> · Chennai</p>
+    <div class="read" style="margin-top:36px">
+      <div><strong id="rRatio">20 : 1</strong><br><span>reduction, one stage</span></div>
+      <div><strong id="rTurns">0.00</strong><br><span>output turns, reversed</span></div>
+    </div>
+    <p class="meta" id="rNote">20 lobes rolling on 21 ring pins. Each input turn walks the discs back by one lobe.</p>
+  </div>
+  <div class="rig">
+    <svg id="cy" viewBox="-70 -73 140 146" role="img" aria-label="Animated dual-disc cycloidal reducer: two discs on an eccentric roll inside a ring of pins and drive six output pins.">
+      <g id="g"></g>
+    </svg>
+    <div class="ctl">
+      <button id="play" type="button" aria-pressed="true">Pause</button>
+      <label for="np">Ring pins <output id="npO">21</output><input id="np" type="range" min="9" max="31" step="1" value="21"></label>
+      <label for="ec">Eccentricity <output id="ecO">60%</output><input id="ec" type="range" min="25" max="90" step="1" value="60"></label>
+    </div>
+    <p class="meta" style="margin:0">Black dot: the eccentric input shaft. Yellow arm: the output, turning the other way, slower by the ratio.</p>
+  </div>
+</div></header>
+
+<section id="cycloid" class="band plane"><div class="wrap">
+  <h2>Cycloidal drive</h2>
+  <p class="sub">Independent project · October 2026 · dual-disc reducer for a NEMA 17 stepper</p>
+  <div class="two">
+    <div>
+      <p>A single-stage 20:1 reducer that bolts straight onto a NEMA 17. The model at the top is the standard cycloid profile at the same 20:1 ratio, drawn live in the browser; its dimensions are illustrative.</p>
+      <p class="eq"><i>i</i> = <i>N</i><sub>L</sub> / (<i>N</i><sub>P</sub> − <i>N</i><sub>L</sub>) = 20 / (21 − 20) = 20</p>
+      <ul>
+        <li><b>Two discs, 180° apart.</b> The pair cancels the radial eccentric force; their axial offset leaves a small rocking couple.</li>
+        <li><b>Parametric generator.</b> A Python script builds the whole assembly in FreeCAD 1.1: housing, both discs, output carrier, retainer. A geometry change is one rerun, not a remodel.</li>
+        <li><b>Motor interface.</b> NEMA 17 flange in the housing: 31 mm bolt square, M3 clearance holes.</li>
+        <li><b>Output.</b> A carrier with 6 pins through oversized holes in the discs. Sizing each hole at pin diameter plus twice the eccentricity turns the discs' wobble into pure rotation at the carrier. The output turns opposite to the input.</li>
+      </ul>
+      <div class="open"><p><b>Next to measure:</b> backlash, stall torque and efficiency. Since <i>T</i><sub>out</sub> = 20 <i>η</i> <i>T</i><sub>in</sub>, efficiency sets the real torque gain.</p></div>
+    </div>
+    <div class="media">
+      <figure class="w" style="--ar:16/10"><video src="media/cycloid_run.mp4" autoplay muted loop playsinline></video><figcaption>Printed drive bench-run from a stepper driver</figcaption></figure>
+      <figure style="--ar:1"><img src="media/cy_print.jpg" alt="Printed cycloidal drive mounted on a NEMA 17 stepper" loading="lazy"><figcaption>Assembled on the stepper</figcaption></figure>
+      <figure style="--ar:1"><img src="media/cy_cad.jpg" alt="FreeCAD view of the disc and the six-pin output carrier inside the ring-pin housing" loading="lazy"><figcaption>Disc and 6-pin carrier in FreeCAD</figcaption></figure>
+    </div>
+  </div>
+  <div class="figs">
+    <div><strong>20 : 1</strong><span>reduction, one stage</span></div>
+    <div><strong>2</strong><span>discs, phased 180°</span></div>
+    <div><strong>6</strong><span>output pins</span></div>
+    <div><strong>31 mm</strong><span>NEMA 17 bolt square</span></div>
+  </div>
+</div></section>
+
+<section id="valve" class="band"><div class="wrap">
+  <h2>Main engine valve actuator</h2>
+  <p class="sub">Team Abhyuday, IIT Madras<span class="tag">Team</span> · Fluid Systems Engineer · July 2024 to June 2025</p>
+  <div class="two">
+    <div>
+      <p>Opens the nitrous oxide ball valve of a 5.4 kN hybrid engine on command at ignition.</p>
+      <ol class="steps"><li>DS51150 servo</li><li>Pinion</li><li>Driven gear</li><li>Aluminium coupler</li><li>Ball valve stem</li></ol>
+      <p class="eq"><i>T</i><sub>valve</sub> = <i>η</i> (<i>N</i><sub>2</sub> / <i>N</i><sub>1</sub>) <i>T</i><sub>servo</sub><br><i>ω</i><sub>valve</sub> = (<i>N</i><sub>1</sub> / <i>N</i><sub>2</sub>) <i>ω</i><sub>servo</sub></p>
+      <ul>
+        <li><b>Servo through one spur-gear stage.</b> The pinion drives a larger gear on the valve stem: torque rises by the tooth ratio, less gear losses; the stem turns slower by the same ratio.</li>
+        <li><b>Aluminium coupler</b> joins the driven gear to the stem.</li>
+        <li><b>Bench-tested several servos and gear configurations</b> on the valve, clamped in a vise, before choosing one.</li>
+      </ul>
+      <h3>Failure and redesign</h3>
+      <p>The valve failed during the launch attempt at the Indian Air Force range in Pokhran, and the launch was scrubbed. I designed a fix; budget cuts stopped it before fabrication, so it was never built or tested.</p>
+    </div>
+    <div class="media">
+      <figure style="--ar:3/4"><video src="media/valve.mp4" autoplay muted loop playsinline></video><figcaption>Servo and gear stage on the vise</figcaption></figure>
+      <figure style="--ar:3/4"><img src="media/valve_gear.jpg" alt="Driven gear and aluminium coupler on the ball valve stem" loading="lazy"><figcaption>Driven gear and stem coupler</figcaption></figure>
+    </div>
+  </div>
+  <div class="figs">
+    <div><strong>150 kg·cm</strong><span>servo rating as sold, 12 V</span></div>
+    <div><strong>1</strong><span>spur-gear stage</span></div>
+    <div><strong>5.4 kN</strong><span>hybrid engine it fed</span></div>
+  </div>
+</div></section>
+
+<section id="legged" class="band plane"><div class="wrap">
+  <h2>Legged robots</h2>
+  <p class="sub">A learned policy for DHAV-Hy, and a hexapod built from CAD to walking</p>
+  <figure style="--ar:16/9;margin-bottom:32px"><video src="media/dhavhy_dash.mp4" autoplay muted loop playsinline></video><figcaption>Best DHAV-Hy policy on a simulated 100 m dash in MuJoCo: cruises near 7.6 m/s, then brakes to a stop at the line (100.04 m at 16.6 s). Overlay shows sim time, distance and commanded speed.</figcaption></figure>
+  <div class="two">
+    <div>
+      <h3 style="margin-top:0">DHAV-Hy wheeled quadruped<span class="tag">Team</span></h3>
+      <p class="sub" style="margin-bottom:10px">Inter IIT Tech Meet 15.0, xTerra Robotics problem statement · October to December 2026</p>
+      <ul>
+        <li><b>Blind policy</b> (joint states and IMU only) trained in Isaac Lab: 12 leg joint positions and 4 wheel velocities, tracked by low-level PD loops.</li>
+        <li><b>Actuator realism.</b> Motor torque limits and sensor latency in the model; domain randomisation and curricula for obstacles, pushes and payloads.</li>
+        <li><b>Hardware-in-the-loop.</b> Ran at 50 Hz on a Raspberry Pi 4B, the robot's onboard computer, against a live MuJoCo simulation on a PC. Not yet run on the physical robot.</li>
+      </ul>
+      <h3>Spooder hexapod</h3>
+      <p class="sub" style="margin-bottom:10px">Independent · May 2026 to present</p>
+      <ol class="steps"><li>Fusion 360, 18 servos</li><li>12 servos, one PCA9685</li><li>5.2 V power rail</li><li>Tripod gait</li><li>Learned gait in Isaac Lab</li></ol>
+      <ul>
+        <li>Rebuilt from 3 joints per leg to 2, so all 12 servos run from one 16-channel PCA9685 on a Raspberry Pi 4B.</li>
+        <li><b>Power chain.</b> 12 V 5 A supply into an XL4016E1 10 A buck converter set to 5.2 V, 12 AWG wiring and 20 A terminals. A low-ESR capacitor across the 5.2 V rail absorbs the 7.2 A inrush when all 12 servos start together.</li>
+        <li><b>Load-aware crouch exit.</b> The coxas return to 0° first, while they carry no vertical load; after an 80 ms pause the femurs extend. Each servo only moves when it isn't holding the body up.</li>
+        <li><b>Web dashboard</b> on the Pi, local or over Tailscale: a live 3D model that follows the real joint angles, per-leg sweep tests and speed scaling, and trim calibration saved to disk so the 90° zeros survive a reboot. A scripted tripod gait walks forward and back, spins both ways and turns.</li>
+        <li><b>Learned gait, not refined.</b> CAD to URDF to Isaac Lab, trained at 18 joints and again at 12. The policy learned to lift legs that weren't contributing clear of the floor, avoiding drag and collisions rather than walking cleanly. The reward needs work before it goes on the robot.</li>
+      </ul>
+      <p><a href="https://github.com/na23b068-svg/Spooder">Spooder on GitHub</a>: dashboard, URDF, training code</p>
+    </div>
+    <div class="media">
+      <figure class="w" style="--ar:16/10"><video src="media/spooder_walk.mp4" autoplay muted loop playsinline></video><figcaption>12-servo build: sit, stand and crouch transitions</figcaption></figure>
+      <figure><video src="media/sim_gait.mp4" autoplay muted loop playsinline></video><figcaption>Learned gait in Isaac Lab, not yet refined</figcaption></figure>
+      <figure><video src="media/dashboard.mp4" autoplay muted loop playsinline></video><figcaption>Joint dashboard driving the robot</figcaption></figure>
+      <figure><img src="media/hex_cad.jpg" alt="Hexapod version 1 in Fusion 360 with three joints per leg" loading="lazy"><figcaption>Version 1 in Fusion 360</figcaption></figure>
+      <figure><video src="media/spooder18.mp4" autoplay muted loop playsinline></video><figcaption>Version 1 built, 18 servos</figcaption></figure>
+    </div>
+  </div>
+  <div class="figs">
+    <div><strong>7.7 m/s</strong><span>DHAV-Hy peak, simulated 100 m dash</span></div>
+    <div><strong>50 Hz</strong><span>policy on a Raspberry Pi 4B</span></div>
+    <div><strong>250 N</strong><span>pushes; 10 cm obstacles, 10 kg payloads</span></div>
+    <div><strong>7.2 A</strong><span>12-servo inrush, held up by the 5.2 V rail</span></div>
+  </div>
+</div></section>
+
+<section id="test" class="band"><div class="wrap">
+  <h2>Test hardware</h2>
+  <p class="sub">Team Abhyuday, IIT Madras<span class="tag">Team</span> · Fluid Systems Engineer, Propulsion Lead, Technical Advisor · 2024 to present</p>
+  <figure style="margin-bottom:28px"><img src="media/wiring.jpg" alt="Wiring diagram of the ADS1232 load-cell converter on the Raspberry Pi 4B GPIO header" style="aspect-ratio:auto;object-fit:contain;background:#fff" loading="lazy"><figcaption>Load-cell front end: ADS1232 on the Raspberry Pi 4B GPIO, 5 V excitation, gain and rate set by strap pins</figcaption></figure>
+  <div class="two">
+    <div>
+      <h3 style="margin-top:0">Nitrous oxide feed system</h3>
+      <ul>
+        <li>Aluminium flight oxidiser tank, pressure-tested to 100 bar, with its high-pressure disconnects, venting, fill line and feed line.</li>
+        <li><b>Quick-disconnect:</b> a linear actuator drives a 4-bar linkage on the airframe to release the fill line before launch.</li>
+        <li>Ran the team's launch operations at IREC 2025, Texas.</li>
+      </ul>
+      <h3>Hybrid engine test · Propulsion Lead</h3>
+      <p>Static fire at 61% throttle: 3.3 kN peak. Spotted combustion instability in test footage; cut the oxidiser flow rate, which steadied chamber pressure.</p>
+      <h3>Solid motor and data acquisition · Technical Advisor</h3>
+      <ul>
+        <li>Casing, nozzle and bulkheads in aluminium 6061, mild steel and SS 316.</li>
+        <li>Raspberry Pi 4B logger: ADS1232 24-bit converter, gain 128, 80 samples per second, remote ignition over SSH. Led development of a 64 kSPS board on the ADS131M04.</li>
+        <li>Single static fire: 1.5 kN peak against a 1 kN theoretical maximum; the casing failed in shear near the forward closure.</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="w" style="--ar:16/10"><video src="media/loadcell.mp4" autoplay muted loop playsinline></video><figcaption>Load-cell readout checked against a hanging scale</figcaption></figure>
+      <figure style="--ar:3/4"><img src="media/qd.jpg" alt="Quick-disconnect mechanism on the rocket airframe" loading="lazy"><figcaption>Quick-disconnect on the airframe</figcaption></figure>
+      <figure style="--ar:3/4"><img src="media/stand2.jpg" alt="Engine clamped in two cradles on the static-fire stand" loading="lazy"><figcaption>Engine mounted on the static-fire stand</figcaption></figure>
+    </div>
+  </div>
+  <div class="figs">
+    <div><strong>100 bar</strong><span>oxidiser tank test pressure</span></div>
+    <div><strong>3.3 kN</strong><span>hybrid peak at 61% throttle</span></div>
+    <div><strong>1.5 kN</strong><span>solid motor peak</span></div>
+    <div><strong>64 kSPS</strong><span>new acquisition board</span></div>
+  </div>
+</div></section>
+
+<section id="motors" class="band plane"><div class="wrap two">
+  <div>
+    <h2>Motors and rigs</h2>
+    <p class="sub">Mechanical Engineering Intern, LAT Aerospace · November 2025 to January 2026</p>
+    <h3 style="margin-top:0">Motor selection</h3>
+    <p>Evaluated PMSM, switched reluctance and induction motors against the aircraft's required power and torque operating points, inside hybrid-electric powertrain models.</p>
+    <h3>Test rigs</h3>
+    <ul>
+      <li><b>2-DoF thrust bench</b> for electric ducted fans and their speed controllers: throttle sweeps, wire-inductance and thermal checks that set the fans' placement on the wing.</li>
+      <li>Smoke-and-laser flow-visualisation and thrust rig, built in 2 weeks; truck-mounted model-aircraft test rig.</li>
+      <li>Lead manufacturing intern: CAM-programmed and CNC-machined carbon fibre, HDMRF and XPS foam wing parts.</li>
+    </ul>
+    <h3>Windy · June 2026</h3>
+    <p>Designed a bevel-gear pan-tilt mechanism; assembled a mecanum-wheel base (standard design). N20 motors with encoders for odometry; Jetson Orin Nano and IMU.</p>
+  </div>
+  <figure style="--ar:4/5"><img src="media/windy.jpg" alt="Windy: mecanum-wheel base with pan-tilt mount, motor drivers and compute" loading="lazy"><figcaption>Windy: pan-tilt mount, mecanum base, drivers and compute</figcaption></figure>
+</div></section>
+
+<footer id="contact" class="band"><div class="wrap">
+  <p><b>Sameer K S</b> · <a href="mailto:sameerksujish@gmail.com">sameerksujish@gmail.com</a></p>
+  <p><a href="https://github.com/na23b068-svg">GitHub</a> · <a href="https://www.linkedin.com/in/sameer-k-s/">LinkedIn</a> · Chennai, India</p>
+  <p style="color:var(--mute);font-size:14px">Photos and videos show hardware I designed, built or tested. Team projects are marked.</p>
+</div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg',g=document.getElementById('g'),$=i=>document.getElementById(i);
+const R=46,Rr=3.2,Rh=22,rp=3; // pin circle, ring pin, output pin circle and pin radius (model units)
+let N=21,E=1.3,th=0,turns=0,run=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=0;
+const el=(t,a,p=g)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+
+// disc profile: standard cycloidal equations, centred on the disc, with N-1 lobes
+function profile(){
+  const n=(N-1)*48;let d='';
+  for(let k=0;k<=n;k++){
+    const t=2*Math.PI*k/n,psi=Math.atan2(Math.sin((1-N)*t),R/(E*N)-Math.cos((1-N)*t));
+    const x=R*Math.cos(t)-Rr*Math.cos(t+psi)-E*Math.cos(N*t),y=-R*Math.sin(t)+Rr*Math.sin(t+psi)+E*Math.sin(N*t);
+    d+=(k?'L':'M')+x.toFixed(3)+' '+y.toFixed(3);
+  }
+  return d+'Z';
+}
+let d1,d2,car,inp,exc1,exc2;
+function build(){
+  g.replaceChildren();
+  el('circle',{r:R+9,fill:'var(--plane)',stroke:'var(--line)','stroke-width':.6});
+  el('circle',{r:R-Rr-2*E-1.2,fill:'var(--bg)'});
+  for(let j=0;j<N;j++){const a=2*Math.PI*j/N;el('circle',{cx:R*Math.cos(a),cy:R*Math.sin(a),r:Rr,fill:'var(--bg)',stroke:'var(--line)','stroke-width':.6})}
+  const disc=(fill,dash,off)=>{const q=el('g',{});const pd=profile();
+    let holes='';for(let k=0;k<6;k++){const a=2*Math.PI*k/6+off;const hr=rp+E,cx=Rh*Math.cos(a),cy=Rh*Math.sin(a);holes+=`M${cx+hr} ${cy}a${hr} ${hr} 0 1 0 ${-2*hr} 0a${hr} ${hr} 0 1 0 ${2*hr} 0Z`}
+    el('path',{d:pd+holes+'M7 0a7 7 0 1 0 -14 0a7 7 0 1 0 14 0Z','fill-rule':'evenodd',fill,stroke:'var(--line)','stroke-width':.6,'stroke-dasharray':dash},q);return q};
+  d2=disc('var(--disc2)','1.6 1',Math.PI/(N-1));
+  d1=disc('var(--disc1)','none',0);
+  exc2=el('circle',{r:6.2,fill:'none',stroke:'var(--mute)','stroke-width':.4,'stroke-dasharray':'1 1'});
+  exc1=el('circle',{r:6.2,fill:'var(--plane)',stroke:'var(--line)','stroke-width':.6});
+  inp=el('g',{});el('circle',{r:3.4,fill:'var(--ink)'},inp);el('line',{x1:0,y1:0,x2:3.2,y2:0,stroke:'var(--bg)','stroke-width':.9},inp);
+  car=el('g',{});
+  for(let k=0;k<6;k++){const a=2*Math.PI*k/6;el('circle',{cx:Rh*Math.cos(a),cy:Rh*Math.sin(a),r:rp,fill:'#ffe600',stroke:'#111','stroke-width':.6},car)}
+  el('line',{x1:0,y1:0,x2:Rh,y2:0,stroke:'#111','stroke-width':1.4,'stroke-linecap':'round'},car);
+  el('line',{x1:0,y1:0,x2:Rh-.5,y2:0,stroke:'#ffe600','stroke-width':.8,'stroke-linecap':'round'},car);
+  // labels, placed outside the housing with leader lines
+  const lab=el('g',{class:'lab'});
+  const L=(txt,x,y,ax,ay,anchor)=>{el('path',{class:'ld',d:`M${x+(anchor==='end'?1.2:-1.2)} ${y+(y<0?1.2:-4.2)}L${ax} ${ay}`},lab);el('text',{x,y,'text-anchor':anchor},lab).textContent=txt};
+  const pa=-Math.PI*0.66;
+  L(`${N} ring pins`,-14,-65,R*Math.cos(pa),R*Math.sin(pa),'end');
+  L(`Disc 1, ${N-1} lobes`,14,-65,R*0.55,-R*0.62,'start');
+  L('Output pins and carrier',-14,69,-Rh*0.5,Rh*0.87+rp,'end');
+  L('Disc 2, 180° out of phase',14,69,R*0.7,R*0.6,'start');
+}
+function pose(){
+  const f=-th/(N-1),deg=180/Math.PI,ex=E*Math.cos(th),ey=E*Math.sin(th);
+  d1.setAttribute('transform',`translate(${ex} ${ey}) rotate(${f*deg})`);
+  d2.setAttribute('transform',`translate(${-ex} ${-ey}) rotate(${(f-Math.PI/(N-1))*deg})`);
+  exc1.setAttribute('cx',ex);exc1.setAttribute('cy',ey);exc2.setAttribute('cx',-ex);exc2.setAttribute('cy',-ey);
+  inp.setAttribute('transform',`rotate(${th*deg})`);
+  car.setAttribute('transform',`rotate(${f*deg})`);
+  $('rTurns').textContent=(turns/(N-1)).toFixed(2);
+}
+function params(){
+  N=+$('np').value;const pct=+$('ec').value;E=(R/N)*pct/100*0.9;
+  $('npO').textContent=N;$('ecO').textContent=pct+'%';
+  $('rRatio').textContent=`${N-1} : 1`;
+  $('rNote').textContent=`${N-1} lobes rolling on ${N} ring pins. Each input turn walks the discs back by one lobe.`;
+  build();pose();
+}
+function tick(t){
+  if(run&&last){const dt=Math.min(t-last,50)/1000;const w=2*Math.PI*0.5;th+=w*dt;turns+=0.5*dt}
+  last=t;pose();requestAnimationFrame(tick);
+}
+$('np').addEventListener('input',params);$('ec').addEventListener('input',params);
+$('play').addEventListener('click',()=>{run=!run;$('play').textContent=run?'Pause':'Play';$('play').setAttribute('aria-pressed',run)});
+if(!run){$('play').textContent='Play';$('play').setAttribute('aria-pressed','false');for(const v of document.querySelectorAll('video')){v.removeAttribute('autoplay');v.controls=true;v.pause()}}
+params();requestAnimationFrame(tick);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
