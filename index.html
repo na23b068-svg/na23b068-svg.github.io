@@ -145,7 +145,7 @@ footer p{margin:0}
     </div>
     <div class="media">
       <figure class="w"><img src="media/wiring.jpg" alt="Wiring diagram of the ADS1232 load-cell converter on the Raspberry Pi 4B GPIO header" style="aspect-ratio:auto;object-fit:contain;background:#fff" loading="lazy"><figcaption>Load-cell front end: ADS1232 on the Raspberry Pi 4B GPIO, 5 V excitation, gain and rate set by strap pins</figcaption></figure>
-      <figure class="w" style="--ar:16/9"><video src="media/loadcell.mp4" autoplay muted loop playsinline></video><figcaption>Load-cell readout checked against a hanging scale</figcaption></figure>
+      <figure class="w" style="--ar:16/9"><video src="media/loadcell.mp4" poster="media/loadcell_poster.jpg" autoplay muted loop playsinline></video><figcaption>Load-cell readout checked against a hanging scale</figcaption></figure>
       <figure class="w" style="--ar:3/2"><img src="media/lat_wing.jpg" alt="Green HDMRF wing section with an airfoil profile and two circular pockets, resting on a stool" loading="lazy"><figcaption>CNC-machined HDMRF wing section, LAT Aerospace</figcaption></figure>
     </div>
   </div>
@@ -241,8 +241,8 @@ footer p{margin:0}
         <label for="ec">Eccentricity <output id="ecO">60%</output><input id="ec" type="range" min="25" max="90" step="1" value="60"></label>
       </div>
       <p class="note" style="margin:0">Live model, standard cycloid profile. Black dot: eccentric input. Yellow arm: output, turning the other way, slower by the ratio.</p>
-      <figure style="--ar:16/9;margin-top:16px"><video src="media/cycloid_run.mp4" autoplay muted loop playsinline></video><figcaption>Printed drive bench-run</figcaption></figure>
-      <figure style="--ar:4/3"><video src="media/valve.mp4" autoplay muted loop playsinline></video><figcaption>Valve actuator on the test vise</figcaption></figure>
+      <figure style="--ar:16/9;margin-top:16px"><video src="media/cycloid_run.mp4" poster="media/cycloid_run_poster.jpg" autoplay muted loop playsinline></video><figcaption>Printed drive bench-run</figcaption></figure>
+      <figure style="--ar:4/3"><video src="media/valve.mp4" poster="media/valve_poster.jpg" autoplay muted loop playsinline></video><figcaption>Valve actuator on the test vise</figcaption></figure>
     </div>
     <div>
       <h3>Cycloidal drive · independent · October 2026</h3>
@@ -261,7 +261,7 @@ footer p{margin:0}
         <li>Evaluated PMSM, switched reluctance and induction motors against the aircraft's required power and torque operating points, and modelled hybrid-electric powertrains, quantifying degree-of-hybridisation trade-offs with digital twins.</li>
       </ul>
       <div class="media" style="margin-top:20px">
-        <figure class="w" style="--ar:3/2"><video src="media/valve_cycle.mp4" autoplay muted loop playsinline></video><figcaption>Hybrid engine valve actuator cycling, bottom left: the driven gear steps about every 3 s. That's me in the background.</figcaption></figure>
+        <figure class="w" style="--ar:3/2"><video src="media/valve_cycle.mp4" poster="media/valve_cycle_poster.jpg" autoplay muted loop playsinline></video><figcaption>Hybrid engine valve actuator cycling, bottom left: the driven gear steps about every 3 s. That's me in the background.</figcaption></figure>
       </div>
     </div>
   </div>
@@ -270,7 +270,7 @@ footer p{margin:0}
 <section id="robots" class="band plane"><div class="wrap">
   <h2>Robotics</h2>
   <p class="sub">Locomotion policies and a hexapod built from CAD up</p>
-  <figure style="--ar:16/9;margin-bottom:28px"><video src="media/dhavhy_dash.mp4" autoplay muted loop playsinline></video><figcaption>DHAV-Hy wheeled quadruped, best policy on a simulated 100 m dash in MuJoCo: cruises near 7.6 m/s, then brakes to a stop at the line (100.04 m at 16.6 s)</figcaption></figure>
+  <figure style="--ar:16/9;margin-bottom:28px"><video src="media/dhavhy_dash.mp4" poster="media/dhavhy_dash_poster.jpg" autoplay muted loop playsinline></video><figcaption>DHAV-Hy wheeled quadruped, best policy on a simulated 100 m dash in MuJoCo: cruises near 7.6 m/s, then brakes to a stop at the line (100.04 m at 16.6 s)</figcaption></figure>
   <div class="two">
     <div>
       <h3>DHAV-Hy · Inter IIT Tech Meet 15.0, xTerra Robotics problem<span class="tag">Team</span></h3>
@@ -285,8 +285,8 @@ footer p{margin:0}
       <p class="note">Also: Windy, a mecanum-wheel robot with a bevel-gear pan-tilt I designed (June 2026).</p>
     </div>
     <div class="media">
-      <figure style="--ar:3/4"><video src="media/spooder_walk.mp4" autoplay muted loop playsinline></video><figcaption>Spooder: sit, stand and crouch transitions</figcaption></figure>
-      <figure style="--ar:3/4"><video src="media/dashboard.mp4" autoplay muted loop playsinline></video><figcaption>Joint dashboard driving the robot</figcaption></figure>
+      <figure style="--ar:3/4"><video src="media/spooder_walk.mp4" poster="media/spooder_walk_poster.jpg" autoplay muted loop playsinline></video><figcaption>Spooder: sit, stand and crouch transitions</figcaption></figure>
+      <figure style="--ar:3/4"><video src="media/dashboard.mp4" poster="media/dashboard_poster.jpg" autoplay muted loop playsinline></video><figcaption>Joint dashboard driving the robot</figcaption></figure>
     </div>
   </div>
 </div></section>
@@ -365,6 +365,10 @@ $('play').addEventListener('click',()=>{run=!run;$('play').textContent=run?'Paus
 if(!run){$('play').textContent='Play';$('play').setAttribute('aria-pressed','false');for(const v of document.querySelectorAll('video')){v.removeAttribute('autoplay');v.controls=!v.closest('.intro');v.pause()}}
 params();requestAnimationFrame(tick);
 }
+</script>
+<script>
+// Data-saver and battery-saver modes (e.g. Opera on Android) block autoplay: give those clips controls so a tap plays them.
+document.querySelectorAll('video:not([aria-hidden])').forEach(v=>{const c=()=>{v.controls=true};v.play()?.catch(c);setTimeout(()=>{if(v.paused&&v.readyState<2)c()},4000)});
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
